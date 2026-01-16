@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义电子卡片 - 生成器</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/generator.css">
+</head>
+<body>
+    <div class="generator-container">
+        <!-- 头部 -->
+        <header class="generator-header">
+            <a href="index.html" class="header-back">← 返回首页</a>
+            <h1>自定义您的电子卡片</h1>
+            <p>填写以下信息，创建专属卡片</p>
+        </header>
+
+        <!-- 主体内容 -->
+        <main class="generator-main">
+            <!-- 左侧表单 -->
+            <div class="form-panel">
+                <form id="cardForm">
+                    <!-- 卡片类型 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">📋</span>
+                            卡片类型
+                        </label>
+                        <div class="card-type-selector" id="cardTypeSelector">
+                            <div class="type-option selected" data-type="greeting">
+                                <span>🎁</span>
+                                <small>贺卡</small>
+                            </div>
+                            <div class="type-option" data-type="postcard">
+                                <span>🌄</span>
+                                <small>明信片</small>
+                            </div>
+                            <div class="type-option" data-type="invitation">
+                                <span>💌</span>
+                                <small>邀请函</small>
+                            </div>
+                            <div class="type-option" data-type="memorial">
+                                <span>📸</span>
+                                <small>纪念卡</small>
+                            </div>
+                            <div class="type-option" data-type="business">
+                                <span>💼</span>
+                                <small>名片</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 标题 -->
+                    <div class="form-group">
+                        <label class="form-label" for="cardTitle">
+                            <span class="label-icon">✨</span>
+                            卡片标题
+                        </label>
+                        <input type="text" id="cardTitle" class="input" placeholder="例如：生日快乐" value="致特别的你">
+                    </div>
+
+                    <!-- 副标题 -->
+                    <div class="form-group">
+                        <label class="form-label" for="cardSubtitle">
+                            <span class="label-icon">💭</span>
+                            副标题/描述
+                        </label>
+                        <input type="text" id="cardSubtitle" class="input" placeholder="例如：祝你生日快乐" value="一份特别的礼物">
+                    </div>
+
+                    <!-- 消息内容 -->
+                    <div class="form-group">
+                        <label class="form-label" for="cardMessage">
+                            <span class="label-icon">📝</span>
+                            祝福/邀请内容
+                        </label>
+                        <textarea id="cardMessage" class="input textarea" placeholder="输入您的祝福语或邀请内容...">愿你的每一天都充满阳光与温暖，
+愿你的每一个梦想都能开花结果。
+在这特别的日子里，
+送上我最真挚的祝福！</textarea>
+                        <small class="form-hint">每行一段话，自动分段显示</small>
+                    </div>
+
+                    <!-- 署名 -->
+                    <div class="form-group">
+                        <label class="form-label" for="cardSignature">
+                            <span class="label-icon">✍️</span>
+                            署名/落款
+                        </label>
+                        <input type="text" id="cardSignature" class="input" placeholder="例如：来自朋友" value="来自朋友的祝福">
+                    </div>
+
+                    <!-- 图片上传 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">🖼️</span>
+                            添加图片（可选）
+                        </label>
+                        <div class="file-upload" id="imageUpload">
+                            <input type="file" id="imageInput" accept="image/*" multiple>
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">📷</span>
+                                <p>点击或拖拽图片到此处</p>
+                                <small>支持 JPG、PNG、GIF 格式</small>
+                            </div>
+                            <div class="upload-preview" id="imagePreview"></div>
+                        </div>
+                    </div>
+
+                    <!-- 视频上传 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">🎬</span>
+                            添加视频（可选）
+                        </label>
+                        <div class="file-upload" id="videoUpload">
+                            <input type="file" id="videoInput" accept="video/*">
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">🎥</span>
+                                <p>点击或拖拽视频到此处</p>
+                                <small>支持 MP4、WebM 格式</small>
+                            </div>
+                            <div class="upload-preview" id="videoPreview"></div>
+                        </div>
+                    </div>
+
+                    <!-- 背景音乐 -->
+                    <div class="form-group">
+                        <label class="form-label" for="musicSelect">
+                            <span class="label-icon">🎵</span>
+                            背景音乐
+                        </label>
+                        <select id="musicSelect" class="input select">
+                            <option value="">无音乐</option>
+                            <option value="romantic">浪漫温馨</option>
+                            <option value="happy">欢快活泼</option>
+                            <option value="elegant">典雅正式</option>
+                            <option value="nostalgic">怀旧感人</option>
+                            <option value="business">商务专业</option>
+                        </select>
+                    </div>
+
+                    <!-- 粒子效果 -->
+                    <div class="form-group">
+                        <label class="form-label" for="particleSelect">
+                            <span class="label-icon">✨</span>
+                            背景粒子效果
+                        </label>
+                        <select id="particleSelect" class="input select">
+                            <option value="auto">自动（根据卡片类型）</option>
+                            <option value="fireworks">烟花效果</option>
+                            <option value="snow">雪花飘落</option>
+                            <option value="confetti">彩带庆祝</option>
+                            <option value="sakura">樱花飘落</option>
+                            <option value="geometric">几何图形</option>
+                            <option value="stars">星空闪烁</option>
+                            <option value="bubbles">气泡上升</option>
+                        </select>
+                        <small class="form-hint">选择卡片打开时的动态背景效果</small>
+                    </div>
+
+                    <!-- 字体选择 -->
+                    <div class="form-group">
+                        <label class="form-label" for="fontSelect">
+                            <span class="label-icon">🔤</span>
+                            字体风格
+                        </label>
+                        <select id="fontSelect" class="input select">
+                            <option value="default">默认字体</option>
+                            <option value="elegant">典雅宋体</option>
+                            <option value="modern">现代黑体</option>
+                            <option value="handwriting">手写风格</option>
+                            <option value="artistic">艺术字体</option>
+                        </select>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="previewCard()">
+                            <span>👁️</span> 预览卡片
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>✨</span> 生成卡片
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 右侧预览 -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h3>实时预览</h3>
+                    <div class="preview-actions">
+                        <button class="preview-btn" onclick="resetForm()" title="重置">
+                            <span>🔄</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-content" id="previewContent">
+                    <div class="preview-placeholder">
+                        <span class="placeholder-icon">🎴</span>
+                        <p>填写左侧表单，预览将实时更新</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>正在生成您的卡片...</p>
+        </div>
+    </div>
+
+    <script src="js/card-engine.js"></script>
+    <script src="js/generator.js"></script>
+</body>
+</html>

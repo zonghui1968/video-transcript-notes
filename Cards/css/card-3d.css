@@ -1,0 +1,864 @@
+/**
+ * 3D卡片效果样式 - 精美升级版
+ * 包含真实的折叠翻开3D动画效果
+ */
+
+/* ==================== 页面基础 ==================== */
+.card-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    perspective: 3000px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 动态星空背景 */
+.card-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, white, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, white, transparent);
+    background-size: 250px 200px;
+    animation: twinkle 5s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* ==================== 卡片容器 ==================== */
+.card-wrapper {
+    position: relative;
+    z-index: 10;
+    perspective: 3500px;
+}
+
+/* ==================== 3D折叠卡片 ==================== */
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    position: relative;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 封面左右两半 - 实现真实折叠效果 */
+.card-left,
+.card-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backface-visibility: hidden;
+}
+
+.card-left {
+    left: 0;
+    z-index: 2;
+}
+
+.card-right {
+    right: 0;
+    transform-origin: right center;
+    z-index: 3;
+}
+
+/* 打开状态 - 像真实卡片一样翻开 */
+.card.open .card-left {
+    transform: rotateY(-180deg);
+}
+
+.card.open .card-right {
+    transform: rotateY(180deg);
+}
+
+/* 卡片正反面 */
+.card-front-left,
+.card-front-right,
+.card-back-left,
+.card-back-right {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.card-front-left {
+    background: inherit;
+    border-radius: 20px 0 0 20px;
+}
+
+.card-front-right {
+    background: inherit;
+    border-radius: 0 20px 20px 0;
+}
+
+.card-back-left {
+    transform: rotateY(180deg);
+    border-radius: 20px 0 0 20px;
+}
+
+.card-back-right {
+    transform: rotateY(-180deg);
+    border-radius: 0 20px 20px 0;
+}
+
+/* 内容页背景 */
+.card-back-left,
+.card-back-right {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+/* 卡片阴影效果 */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    background: rgba(0, 0, 0, 0.3);
+    filter: blur(30px);
+    transform: translateZ(-50px);
+    transition: all 1.5s ease;
+}
+
+.card.open::before {
+    opacity: 0.5;
+    filter: blur(50px);
+}
+
+/* ==================== 中间缝线效果 ==================== */
+.card-center-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg,
+        transparent 0%,
+        rgba(255, 215, 0, 0.8) 20%,
+        rgba(255, 215, 0, 1) 50%,
+        rgba(255, 215, 0, 0.8) 80%,
+        transparent 100%
+    );
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* ==================== 音乐控制按钮 ==================== */
+.music-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(15px);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+    transform: scale(1.15) rotate(15deg);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.music-btn.playing .music-icon {
+    animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+.music-icon {
+    font-size: 28px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    25% {
+        transform: scale(1.1) rotate(10deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(0deg);
+        opacity: 0.9;
+    }
+    75% {
+        transform: scale(1.1) rotate(-10deg);
+    }
+}
+
+/* 音乐波纹效果 */
+.music-btn.playing::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    animation: musicRipple 1.5s ease-out infinite;
+}
+
+@keyframes musicRipple {
+    0% {
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+    }
+    100% {
+        width: 200%;
+        height: 200%;
+        opacity: 0;
+    }
+}
+
+/* ==================== 返回按钮 ==================== */
+.back-btn {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(15px);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.back-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+    transform: scale(1.1) translateX(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== 封面内容 ==================== */
+.front-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+/* 封面装饰背景 */
+.front-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 装饰圆环 */
+.decor-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: rotateCircle 20s linear infinite;
+}
+
+.decor-circle:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.decor-circle:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-direction: reverse;
+    animation-duration: 25s;
+}
+
+.decor-circle:nth-child(3) {
+    width: 500px;
+    height: 500px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 30s;
+}
+
+@keyframes rotateCircle {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 飘落的装饰元素 */
+.floating-element {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.4;
+    animation: floatDown 10s linear infinite;
+}
+
+.floating-element:nth-child(4) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-element:nth-child(5) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.floating-element:nth-child(6) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.floating-element:nth-child(7) {
+    left: 70%;
+    animation-delay: 6s;
+}
+
+.floating-element:nth-child(8) {
+    left: 90%;
+    animation-delay: 8s;
+}
+
+@keyframes floatDown {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.4;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(calc(100vh + 100px)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 卡片标题 */
+.card-title {
+    font-size: 3em;
+    font-weight: 300;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(255, 255, 255, 0.4),
+        2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow:
+            0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 20px rgba(255, 255, 255, 0.6),
+            2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        text-shadow:
+            0 0 20px rgba(255, 255, 255, 1),
+            0 0 40px rgba(255, 255, 255, 0.8),
+            0 0 60px rgba(255, 255, 255, 0.6),
+            2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.card-subtitle {
+    font-size: 1.3em;
+    opacity: 0.95;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+    font-weight: 300;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 中心图标 */
+.center-icon {
+    font-size: 8em;
+    margin: 40px 0;
+    animation: iconFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+/* 图标光晕 */
+.center-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: iconGlow 2s ease-in-out infinite;
+}
+
+@keyframes iconGlow {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.8;
+    }
+}
+
+/* 打开提示 */
+.open-hint {
+    font-size: 1.1em;
+    opacity: 0.9;
+    margin-top: 40px;
+    letter-spacing: 2px;
+    animation: hintPulse 2s ease-in-out infinite;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(0.98);
+    }
+}
+
+/* ==================== 内容页 ==================== */
+.back-content {
+    height: 100%;
+    padding: 40px;
+    position: relative;
+    overflow-y: auto;
+}
+
+.back-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.back-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+.back-content::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.back-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* 内容页装饰背景 */
+.back-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* 关闭按钮 */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.4em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.close-btn:hover {
+    background: white;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 内容区域 */
+.content-section {
+    margin-bottom: 30px;
+    animation: slideInUp 0.8s ease-out forwards;
+    opacity: 0;
+    position: relative;
+}
+
+.content-section:nth-child(2) { animation-delay: 0.15s; }
+.content-section:nth-child(3) { animation-delay: 0.3s; }
+.content-section:nth-child(4) { animation-delay: 0.45s; }
+.content-section:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 消息文字框 - 精美设计 */
+.message-box {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 消息框装饰边框 */
+.message-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, #ffd700, #ff6b6b, #4ecdc4, #ffd700) 1;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.message-box h3 {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #f5576c, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+.message-box p {
+    line-height: 2.2;
+    margin-bottom: 12px;
+    font-size: 1.15em;
+    color: #2d3436;
+    text-indent: 2em;
+}
+
+/* 图片展示 - 精美设计 */
+.image-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.image-item {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.image-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.3) 100%);
+    pointer-events: none;
+}
+
+.image-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.image-item:hover img {
+    transform: scale(1.1);
+}
+
+/* 视频区域 - 精美设计 */
+.video-box {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.video-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.video-box video {
+    width: 100%;
+    display: block;
+}
+
+/* 签名 */
+.signature {
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+    position: relative;
+}
+
+.signature::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+}
+
+.signature p {
+    font-style: italic;
+    font-size: 1.2em;
+    color: #555;
+    opacity: 0.8;
+    margin-top: 15px;
+    font-family: 'Georgia', serif;
+}
+
+/* ==================== 主题变体 ==================== */
+
+/* 贺卡主题 */
+.card-greeting .card-front-left,
+.card-greeting .card-front-right {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.card-greeting .card-back-left,
+.card-greeting .card-back-right {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.card-greeting .message-box h3 {
+    background: linear-gradient(135deg, #f5576c, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 明信片主题 */
+.card-postcard .card-front-left,
+.card-postcard .card-front-right {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.card-postcard .card-back-left,
+.card-postcard .card-back-right {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.card-postcard .message-box h3 {
+    background: linear-gradient(135deg, #0099cc, #00d4aa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 邀请函主题 */
+.card-invitation .card-front-left,
+.card-invitation .card-front-right {
+    background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+}
+
+.card-invitation .card-back-left,
+.card-invitation .card-back-right {
+    background: linear-gradient(135deg, #fef9d7 0%, #d299c2 100%);
+}
+
+.card-invitation .message-box h3 {
+    background: linear-gradient(135deg, #d4a574, #c8a580);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 纪念卡主题 */
+.card-memorial .card-front-left,
+.card-memorial .card-front-right {
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+}
+
+.card-memorial .card-back-left,
+.card-memorial .card-back-right {
+    background: linear-gradient(135deg, #ffeaa7 0%, #dfe6e9 100%);
+}
+
+.card-memorial .message-box h3 {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 名片主题 */
+.card-business .card-front-left,
+.card-business .card-front-right {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card-business .card-back-left,
+.card-business .card-back-right {
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+.card-business .message-box h3 {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 768px) {
+    .card-title {
+        font-size: 2.2em;
+        letter-spacing: 4px;
+    }
+
+    .center-icon {
+        font-size: 5em;
+    }
+
+    .image-showcase {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .music-btn,
+    .back-btn {
+        width: 50px;
+        height: 50px;
+        top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .front-content,
+    .back-content {
+        padding: 25px;
+    }
+
+    .card-title {
+        font-size: 1.8em;
+        letter-spacing: 2px;
+    }
+
+    .message-box {
+        padding: 25px;
+    }
+
+    .message-box p {
+        font-size: 1em;
+    }
+
+    .image-showcase {
+        grid-template-columns: 1fr;
+    }
+}

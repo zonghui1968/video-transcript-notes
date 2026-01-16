@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多功能电子卡片 - 卡片类型选择</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="home-container">
+        <!-- 浮动粒子效果 -->
+        <div class="home-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- 头部 -->
+        <header class="home-header">
+            <h1 class="home-title">多功能电子卡片</h1>
+            <p class="home-subtitle">选择您的卡片类型，开始创作</p>
+        </header>
+
+        <!-- 卡片类型选择 -->
+        <div class="card-types">
+            <div class="type-card" data-type="greeting" onclick="selectCardType('greeting')">
+                <div class="type-icon">🎁</div>
+                <h3>贺卡</h3>
+                <p>生日祝福、节日问候</p>
+                <div class="type-footer">
+                    <span>温馨浪漫</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <div class="type-card" data-type="postcard" onclick="selectCardType('postcard')">
+                <div class="type-icon">🌄</div>
+                <h3>明信片</h3>
+                <p>旅行分享、日常问候</p>
+                <div class="type-footer">
+                    <span>清新简约</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <div class="type-card" data-type="invitation" onclick="selectCardType('invitation')">
+                <div class="type-icon">💌</div>
+                <h3>邀请函</h3>
+                <p>婚礼、商务活动</p>
+                <div class="type-footer">
+                    <span>典雅正式</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <div class="type-card" data-type="memorial" onclick="selectCardType('memorial')">
+                <div class="type-icon">📸</div>
+                <h3>纪念卡</h3>
+                <p>纪念日、美好回忆</p>
+                <div class="type-footer">
+                    <span>怀旧温馨</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <div class="type-card" data-type="business" onclick="selectCardType('business')">
+                <div class="type-icon">💼</div>
+                <h3>数字名片</h3>
+                <p>商务介绍、个人展示</p>
+                <div class="type-footer">
+                    <span>现代专业</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速入口 -->
+        <div class="quick-actions">
+            <button class="action-btn primary" onclick="goToGenerator()">
+                <span>✨</span> 自定义创建卡片
+            </button>
+            <button class="action-btn secondary" onclick="viewExamples()">
+                <span>👁</span> 查看示例
+            </button>
+        </div>
+
+        <!-- 功能特点 -->
+        <div class="features">
+            <div class="feature-item">
+                <span class="feature-icon">🎨</span>
+                <div class="feature-text">
+                    <h4>精美设计</h4>
+                    <p>时尚精致的视觉效果</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🎬</span>
+                <div class="feature-text">
+                    <h4>3D动画</h4>
+                    <p>震撼的立体效果</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🎵</span>
+                <div class="feature-text">
+                    <h4>背景音乐</h4>
+                    <p>匹配意境的旋律</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">📧</span>
+                <div class="feature-text">
+                    <h4>轻松分享</h4>
+                    <p>邮件发送或附件</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/home.js"></script>
+</body>
+</html>

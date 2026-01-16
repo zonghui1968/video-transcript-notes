@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试卡片 - 生日快乐</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%);
+            perspective: 3000px;
+            overflow: hidden;
+        }
+        .card-container {
+            position: relative;
+            z-index: 10;
+            perspective: 3000px;
+        }
+        /* 卡片容器 - 初始水平放置 */
+        .card-foldable {
+            width: 700px;
+            height: 980px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg);
+            transition: all 1.5s cubic-bezier(0.645, 0.045, 0.355, 1), width 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+        /* 第一阶段：竖直倾斜 */
+        .card-foldable.phase1 {
+            transform: rotateX(60deg) rotateY(0deg);
+        }
+        /* 第二阶段：打开 */
+        .card-foldable.phase2 {
+            width: 1400px;
+        }
+        /* 左页 - 初始完全隐藏，向右移动 */
+        .page-left {
+            position: absolute;
+            left: -700px;
+            top: 0;
+            width: 700px;
+            height: 100%;
+            transform: rotateY(0deg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            z-index: 1;
+        }
+        .card-foldable.phase2 .page-left {
+            left: 0;
+            opacity: 1;
+            visibility: visible;
+        }
+        .page-left .page-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 236, 210, 0.98), rgba(252, 182, 159, 0.98));
+            border-radius: 25px 0 0 25px;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+        }
+        .page-left .page-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 25px 0 0 25px;
+        }
+        /* 右页 - 封面 */
+        .page-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 700px;
+            height: 100%;
+            transform-origin: center center;
+            transform-style: preserve-3d;
+            transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            z-index: 5;
+            cursor: pointer;
+        }
+        .card-foldable.phase2 .page-right {
+            transform: rotateY(180deg);
+        }
+        .page-right .page-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 0 25px 25px 0;
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.3);
+        }
+        .page-right .page-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(255, 236, 210, 0.98), rgba(252, 182, 159, 0.98));
+            border-radius: 0 25px 25px 0;
+        }
+        .cover-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            text-align: center;
+            color: white;
+        }
+        .card-title-cover {
+            font-size: 3em;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+        .center-icon-cover {
+            font-size: 9em;
+            margin: 40px 0;
+        }
+        .open-hint {
+            font-size: 1.1em;
+            margin-top: 40px;
+            letter-spacing: 2px;
+        }
+        .content-wrapper {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+        .content-inner {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.8s ease 0.5s;
+        }
+        .card-foldable.phase2 .content-inner {
+            opacity: 1;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .message-box h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            text-align: center;
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .message-box p {
+            line-height: 2;
+            font-size: 1em;
+            color: #2d3436;
+            text-indent: 2em;
+        }
+        .right-page-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: #666;
+            text-align: center;
+        }
+        .right-page-content .icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .right-page-content p {
+            font-size: 1.2em;
+        }
+        /* 全局粒子画布 - 从卡片中飘出 */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @media (max-width: 1400px) { .card-container { transform: scale(0.9); } }
+        @media (max-width: 1000px) { .card-container { transform: scale(0.7); } }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    <div class="card-container">
+        <div class="card-foldable" id="cardFoldable">
+            <!-- 左页 - 初始完全隐藏，向右移动 -->
+            <div class="page-left">
+                <div class="page-front">
+                    <div class="content-wrapper">
+                        <div class="content-inner">
+                            <div class="message-box">
+                                <h3>祝福语</h3>
+                                <p>愿你的每一天都充满阳光与温暖，</p>
+                                <p>愿你的每一个梦想都能开花结果。</p>
+                                <p>在这特别的日子里，</p>
+                                <p>送上我最真挚的祝福！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-back">
+                    <div class="right-page-content">
+                        <div class="icon">🌟</div>
+                        <p>美好祝福</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右页 - 封面 -->
+            <div class="page-right" onclick="openCard()">
+                <div class="page-front">
+                    <div class="cover-content">
+                        <h1 class="card-title-cover">生日快乐</h1>
+                        <p style="font-size: 1.4em; margin-bottom: 40px;">祝你生日快乐</p>
+                        <div class="center-icon-cover">🎁</div>
+                        <p class="open-hint">点击打开卡片</p>
+                    </div>
+                </div>
+                <div class="page-back">
+                    <div class="content-wrapper">
+                        <div class="close-btn" onclick="event.stopPropagation(); closeCard()">✕</div>
+                        <div class="right-page-content">
+                            <div class="icon">💝</div>
+                            <p>查看左侧内容</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let isCardOpen = false;
+
+        // 设置画布尺寸为全屏
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const particleType = 'sakura';
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                // 粒子从卡片中心产生
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                this.x = centerX + (Math.random() - 0.5) * 700;
+                this.y = centerY + (Math.random() - 0.5) * 980;
+                this.size = Math.random() * 4 + 3;
+                this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 2;
+                this.color = ['#ffb7c5', '#ffd1dc', '#ffc0cb'][Math.floor(Math.random() * 3)];
+            }
+            update() {
+                this.y -= this.speedY;  // 向上飘
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                // 超出屏幕顶部后重置
+                if (this.y < -50) {
+                    if (isCardOpen) {
+                        this.reset();
+                    }
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(this.size, -this.size, this.size * 2, -this.size/2, this.size * 2, 0);
+                ctx.bezierCurveTo(this.size * 2, this.size/2, this.size, this.size, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                if (isCardOpen) {
+                    p.update();
+                    p.draw();
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        var cardFoldable = document.getElementById('cardFoldable');
+        var isOpen = false;
+
+        function openCard() {
+            if (!isOpen) {
+                // 第一阶段：卡片竖直倾斜
+                cardFoldable.classList.add('phase1');
+
+                // 第二阶段：打开卡片
+                setTimeout(() => {
+                    cardFoldable.classList.add('phase2');
+                    isCardOpen = true;
+                    isOpen = true;
+
+                    // 开始产生粒子
+                    for (let i = 0; i < 60; i++) {
+                        particles.push(new Particle());
+                    }
+                }, 1000);
+            }
+        }
+
+        function closeCard() {
+            cardFoldable.classList.remove('phase1', 'phase2');
+            isOpen = false;
+            isCardOpen = false;
+            particles = [];
+        }
+    </script>
+</body>
+</html>
