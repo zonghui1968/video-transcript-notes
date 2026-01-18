@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(set PYTHONIOENCODING=utf-8:*)",
+      "Bash(./venv/Scripts/python.exe:*)"
+    ]
+  }
+}
