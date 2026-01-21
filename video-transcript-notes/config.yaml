@@ -1,0 +1,47 @@
+# Video Transcript Notes Configuration
+
+# Ollama Settings
+ollama:
+  base_url: http://localhost:11434
+  model: qwen3:8b
+  timeout: 300
+  num_ctx: 8192  # Context window size
+
+# Video Sources
+sources:
+  youtube:
+    enabled: true
+    languages: [en, zh-Hans, zh-Hant, ja, ko]
+    auto_translate: true
+  bilibili:
+    enabled: true
+  vimeo:
+    enabled: true
+  ted:
+    enabled: true
+
+# Note Generation
+notes:
+  format: obsidian  # obsidian or notion
+  include_timestamps: true
+  include_original_transcript: false
+
+  # Learning notes template settings
+  learning_notes:
+    generate_summary: true
+    extract_key_points: true
+    create_vocabulary: true
+    add_action_items: true
+    suggest_related_topics: true
+
+# Output
+output:
+  dir: ./notes
+  filename_template: "{video_title}_{date}"
+  date_format: "%Y-%m-%d"
+
+# Processing
+processing:
+  max_segment_length: 4000
+  overlap_size: 200
+  batch_size: 3
